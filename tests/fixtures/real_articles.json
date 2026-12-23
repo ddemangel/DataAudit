@@ -1,0 +1,210 @@
+[
+  {
+    "doi": "10.1038/s41597-021-00981-0",
+    "pmcid": "PMC8381906",
+    "source": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8381906/fullTextXML",
+    "observed_on": "2026-12-23",
+    "statement_excerpt": "The entire dataset is available as in a spreadsheet format in plutoF data repository.",
+    "cited_dataset_dois": [
+      "10.15156/BIO/1359426"
+    ],
+    "checks": [
+      {
+        "identifier_value": "10.15156/BIO/1359426",
+        "method": "get",
+        "http_status": 503,
+        "final_url": "https://doi.plutof.ut.ee/doi/10.15156/BIO/1359426",
+        "ok": false,
+        "detail": "Vérification non concluante.",
+        "signal": "error"
+      }
+    ],
+    "expected": "unresolved",
+    "annotation": "Le DOI des données est cité indirectement. Le 503 ne tranche pas."
+  },
+  {
+    "doi": "10.1007/s10916-023-02024-0",
+    "pmcid": "PMC10709244",
+    "source": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10709244/fullTextXML",
+    "observed_on": "2026-12-23",
+    "statement_excerpt": "Data is available upon reasonable request.",
+    "cited_dataset_dois": [],
+    "checks": [],
+    "expected": "on_request",
+    "annotation": "La déclaration propose une demande raisonnable."
+  },
+  {
+    "doi": "10.1038/s41398-023-02687-w",
+    "pmcid": "PMC10710433",
+    "source": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10710433/fullTextXML",
+    "observed_on": "2026-12-23",
+    "statement_excerpt": "Data are available upon reasonable request",
+    "cited_dataset_dois": [],
+    "checks": [],
+    "expected": "on_request",
+    "annotation": "Les auteurs proposent une communication sur demande."
+  },
+  {
+    "doi": "10.1186/s12942-023-00359-y",
+    "pmcid": "PMC10731708",
+    "source": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10731708/fullTextXML",
+    "observed_on": "2026-12-23",
+    "statement_excerpt": "Data are available upon reasonable request.",
+    "cited_dataset_dois": [],
+    "checks": [],
+    "expected": "on_request",
+    "annotation": "La communication nécessite une demande."
+  },
+  {
+    "doi": "10.1007/s11548-021-02528-5",
+    "pmcid": "PMC8616874",
+    "source": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8616874/fullTextXML",
+    "observed_on": "2026-12-23",
+    "statement_excerpt": "The data are not publicly available.",
+    "cited_dataset_dois": [],
+    "checks": [],
+    "expected": "restricted",
+    "annotation": "Le texte exclut un accès public."
+  },
+  {
+    "doi": "10.1016/j.jsps.2021.11.011",
+    "pmcid": "PMC8720797",
+    "source": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8720797/fullTextXML",
+    "observed_on": "2026-12-23",
+    "statement_excerpt": "The data generated during the current study are not publicly available but can be requested from the corresponding author.",
+    "cited_dataset_dois": [],
+    "checks": [],
+    "expected": "restricted",
+    "annotation": "L’accès public est exclu même si une demande est possible."
+  },
+  {
+    "doi": "10.1371/journal.pone.0279642",
+    "pmcid": "PMC9803279",
+    "source": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9803279/fullTextXML",
+    "observed_on": "2026-12-23",
+    "statement_excerpt": "restrictions imposed by our funders we cannot make the data generally available.",
+    "cited_dataset_dois": [],
+    "checks": [],
+    "expected": "restricted",
+    "annotation": "Le consentement et les conditions du financement limitent la diffusion."
+  },
+  {
+    "doi": "10.1371/journal.pone.0279937",
+    "pmcid": "PMC9803286",
+    "source": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9803286/fullTextXML",
+    "observed_on": "2026-12-23",
+    "statement_excerpt": "All relevant data are within the paper and its Supporting Information files.",
+    "cited_dataset_dois": [],
+    "checks": [],
+    "expected": "unresolved",
+    "annotation": "Le texte renvoie aux annexes sans URL de fichier."
+  },
+  {
+    "doi": "10.1371/journal.pone.0279680",
+    "pmcid": "PMC9803304",
+    "source": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9803304/fullTextXML",
+    "observed_on": "2026-12-23",
+    "statement_excerpt": "All relevant data are within the manuscript and its Supporting Information files.",
+    "cited_dataset_dois": [],
+    "checks": [],
+    "expected": "unresolved",
+    "annotation": "Les annexes sont mentionnées sans identifiant contrôlable."
+  },
+  {
+    "doi": "10.1038/s41597-021-01096-2",
+    "pmcid": "PMC8639836",
+    "source": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8639836/fullTextXML",
+    "observed_on": "2026-12-23",
+    "statement_excerpt": null,
+    "cited_dataset_dois": [],
+    "checks": [],
+    "expected": "not_stated",
+    "annotation": "Aucune rubrique reconnue dans le texte de ce correctif."
+  },
+  {
+    "doi": "10.1371/journal.pone.0295396",
+    "pmcid": "PMC10721082",
+    "source": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10721082/fullTextXML",
+    "observed_on": "2026-12-23",
+    "statement_excerpt": "All data used in this study are available in a repository on Zenodo (https://doi.org/10.5281/zenodo.10206513).",
+    "cited_dataset_dois": [],
+    "checks": [
+      {
+        "identifier_value": "10.5281/zenodo.10206513",
+        "method": "api",
+        "http_status": 200,
+        "ok": true,
+        "signal": "repository",
+        "final_url": "https://zenodo.org/api/records/10206770",
+        "detail": "Accès ouvert et fichier ZIP répertorié pour le DOI générique."
+      }
+    ],
+    "expected": "available",
+    "annotation": "Le dépôt identifie la version et liste une archive ouverte."
+  },
+  {
+    "doi": "10.1038/s41597-021-01090-8",
+    "pmcid": "PMC8642431",
+    "source": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8642431/fullTextXML",
+    "observed_on": "2026-12-23",
+    "statement_excerpt": "Dataset 1 (PXD014557)",
+    "cited_dataset_dois": [],
+    "checks": [
+      {
+        "identifier_value": "PXD014557",
+        "method": "api",
+        "http_status": 200,
+        "ok": true,
+        "signal": "repository",
+        "final_url": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD014557/files?pageSize=1",
+        "detail": "Le catalogue PRIDE répertorie un fichier public."
+      }
+    ],
+    "expected": "available",
+    "annotation": "Une accession citée suffit à établir un indice positif pour une partie des données."
+  },
+  {
+    "doi": "10.1038/s41597-021-01089-1",
+    "pmcid": "PMC8626451",
+    "source": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8626451/fullTextXML",
+    "observed_on": "2026-12-23",
+    "statement_excerpt": "shared on the NITRC website (10.25790/bml0cm.95).",
+    "cited_dataset_dois": [],
+    "checks": [
+      {
+        "identifier_value": "10.25790/bml0cm.95",
+        "method": "get",
+        "http_status": 200,
+        "final_url": "https://www.nitrc.org/doi/landing_page.php?table=groups&id=1486&doi=",
+        "ok": false,
+        "detail": "Page accessible, aucun fichier confirmé.",
+        "signal": "landing_page"
+      }
+    ],
+    "expected": "unresolved",
+    "annotation": "Un accès à une page web ne prouve pas l’accès au fichier."
+  },
+  {
+    "doi": "10.1038/s41597-021-01075-7",
+    "pmcid": "PMC8617187",
+    "source": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8617187/fullTextXML",
+    "observed_on": "2026-12-23",
+    "statement_excerpt": "freely available through Figshare",
+    "cited_dataset_dois": [
+      "10.6084/m9.figshare.c.5708906.v2"
+    ],
+    "checks": [
+      {
+        "identifier_value": "10.6084/m9.figshare.c.5708906.v2",
+        "method": "get",
+        "http_status": 403,
+        "final_url": "https://figshare.com/collections/China_material_stocks_and_flows_account_for_1978-2018/5708906/2",
+        "ok": false,
+        "detail": "Vérification non concluante.",
+        "signal": "error"
+      }
+    ],
+    "expected": "unresolved",
+    "annotation": "Un refus HTTP sur le lien de collection ne suffit pas à conclure."
+  }
+]

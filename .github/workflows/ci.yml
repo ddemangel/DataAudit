@@ -1,0 +1,56 @@
+name: Tests and packaging
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Python ${{ matrix.python }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.12", "3.13"]
+    steps:
+      - name: Check out the source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up uv and Python
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          version: "0.13.9"
+          require-checksums: true
+          enable-cache: false
+          python-version: ${{ matrix.python }}
+      - name: Install locked dependencies
+        run: uv sync --locked --extra dev
+      - name: Run offline tests
+        run: uv run --locked --offline --extra dev pytest -q
+      - name: Check formatting, lint and the published schema
+        if: matrix.python == '3.12'
+        run: |
+          uv run --locked --offline --extra dev ruff check .
+          uv run --locked --offline --extra dev ruff format --check .
+          uv run --locked --offline --extra dev dataaudit schema -o docs/schema.json
+          git diff --exit-code -- docs/schema.json
+      - name: Build and verify the installed wheel
+        if: matrix.python == '3.12'
+        run: |
+          uv build --no-sources
+          uv venv "$RUNNER_TEMP/wheel-env"
+          uv pip install --python "$RUNNER_TEMP/wheel-env/bin/python" dist/*.whl
+          "$RUNNER_TEMP/wheel-env/bin/dataaudit" version
+          "$RUNNER_TEMP/wheel-env/bin/dataaudit" render examples/audit-14.json -o "$RUNNER_TEMP/report.html"
+          test -s "$RUNNER_TEMP/report.html"

@@ -1,0 +1,401 @@
+{
+  "schema_version": "0.1",
+  "tool_version": "0.1.0",
+  "generated_at": "2026-12-23T09:47:51.662077Z",
+  "inputs": {
+    "dois": [
+      "10.1038/s41597-021-00981-0",
+      "10.1007/s10916-023-02024-0",
+      "10.1038/s41398-023-02687-w",
+      "10.1186/s12942-023-00359-y",
+      "10.1007/s11548-021-02528-5",
+      "10.1016/j.jsps.2021.11.011",
+      "10.1371/journal.pone.0279642",
+      "10.1371/journal.pone.0279937",
+      "10.1371/journal.pone.0279680",
+      "10.1038/s41597-021-01096-2",
+      "10.1371/journal.pone.0295396",
+      "10.1038/s41597-021-01090-8",
+      "10.1038/s41597-021-01089-1",
+      "10.1038/s41597-021-01075-7"
+    ],
+    "bib": "examples/bibliographie.bib"
+  },
+  "summary": {
+    "total": 14,
+    "by_status": {
+      "unresolved": 7,
+      "on_request": 3,
+      "restricted": 2,
+      "not_stated": 1,
+      "available": 1
+    },
+    "by_year": {
+      "2021": {
+        "unresolved": 5,
+        "restricted": 1,
+        "not_stated": 1
+      },
+      "2022": {
+        "restricted": 1,
+        "unresolved": 2
+      },
+      "2023": {
+        "on_request": 3,
+        "available": 1
+      }
+    },
+    "availability_rate": 0.07142857142857142
+  },
+  "records": [
+    {
+      "doi": "10.1038/s41597-021-00981-0",
+      "title": "Data sharing practices and data availability upon request differ across scientific disciplines",
+      "year": 2021,
+      "journal": "Scientific Data",
+      "first_author": "Leho Tedersoo",
+      "publisher": "Springer Science and Business Media LLC",
+      "disciplines": [],
+      "resolved_via": "crossref",
+      "data_availability": {
+        "statement_raw": "The entire dataset is available as in a spreadsheet format in plutoF data repository [50].",
+        "statement_source": "europepmc_fulltext",
+        "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8381906/fullTextXML",
+        "identifiers": [
+          {
+            "kind": "doi",
+            "value": "10.15156/BIO/1359426",
+            "repository": null,
+            "accession_type": null
+          }
+        ]
+      },
+      "checks": [
+        {
+          "identifier_value": "10.15156/BIO/1359426",
+          "method": "get",
+          "http_status": 503,
+          "final_url": "https://doi.plutof.ut.ee/doi/10.15156/BIO/1359426",
+          "ok": false,
+          "detail": "Vérification non concluante.",
+          "signal": "error"
+        }
+      ],
+      "status": "unresolved",
+      "notes": null
+    },
+    {
+      "doi": "10.1007/s10916-023-02024-0",
+      "title": "Developing an Artificial Intelligence-Driven Nudge Intervention to Improve Medication Adherence: A Human-Centred Design Approach",
+      "year": 2023,
+      "journal": "Journal of Medical Systems",
+      "first_author": "Jennifer Sumner",
+      "publisher": "Springer Science and Business Media LLC",
+      "disciplines": [],
+      "resolved_via": "crossref",
+      "data_availability": {
+        "statement_raw": "Data is available upon reasonable request.",
+        "statement_source": "europepmc_fulltext",
+        "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10709244/fullTextXML",
+        "identifiers": []
+      },
+      "checks": [],
+      "status": "on_request",
+      "notes": null
+    },
+    {
+      "doi": "10.1038/s41398-023-02687-w",
+      "title": "Impact of IDO activation and alterations in the kynurenine pathway on hyperserotonemia, NAD+ production, and AhR activation in autism spectrum disorder",
+      "year": 2023,
+      "journal": "Translational Psychiatry",
+      "first_author": "Jean-Marie Launay",
+      "publisher": "Springer Science and Business Media LLC",
+      "disciplines": [],
+      "resolved_via": "crossref",
+      "data_availability": {
+        "statement_raw": "Data are available upon reasonable request",
+        "statement_source": "europepmc_fulltext",
+        "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10710433/fullTextXML",
+        "identifiers": []
+      },
+      "checks": [],
+      "status": "on_request",
+      "notes": null
+    },
+    {
+      "doi": "10.1186/s12942-023-00359-y",
+      "title": "Using geographic rescue time contours, point-of-care strategies, and spatial care paths to prepare island communities for global warming, rising oceans, and weather disasters",
+      "year": 2023,
+      "journal": "International Journal of Health Geographics",
+      "first_author": "Gerald J. Kost",
+      "publisher": "Springer Science and Business Media LLC",
+      "disciplines": [],
+      "resolved_via": "crossref",
+      "data_availability": {
+        "statement_raw": "Data are available upon reasonable request.",
+        "statement_source": "europepmc_fulltext",
+        "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10731708/fullTextXML",
+        "identifiers": []
+      },
+      "checks": [],
+      "status": "on_request",
+      "notes": null
+    },
+    {
+      "doi": "10.1007/s11548-021-02528-5",
+      "title": "Fully automated deep learning-based localization and segmentation of the locus coeruleus in aging and Parkinson’s disease using neuromelanin-sensitive MRI",
+      "year": 2021,
+      "journal": "International Journal of Computer Assisted Radiology and Surgery",
+      "first_author": "Max Dünnwald",
+      "publisher": "Springer Science and Business Media LLC",
+      "disciplines": [],
+      "resolved_via": "crossref",
+      "data_availability": {
+        "statement_raw": null,
+        "statement_source": null,
+        "source_url": null,
+        "identifiers": []
+      },
+      "checks": [],
+      "status": "unresolved",
+      "notes": "Europe PMC — délai dépassé"
+    },
+    {
+      "doi": "10.1016/j.jsps.2021.11.011",
+      "title": "Pharmacokinetic profile of sildenafil citrate in healthy Middle Eastern Males: Comparison with other ethnicities",
+      "year": 2021,
+      "journal": "Saudi Pharmaceutical Journal",
+      "first_author": "Abdulrahman Alwhaibi",
+      "publisher": "Springer Science and Business Media LLC",
+      "disciplines": [],
+      "resolved_via": "crossref",
+      "data_availability": {
+        "statement_raw": "The data generated during the current study are not publicly available but can be requested from the corresponding author.",
+        "statement_source": "europepmc_fulltext",
+        "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8720797/fullTextXML",
+        "identifiers": []
+      },
+      "checks": [],
+      "status": "restricted",
+      "notes": "Déclaration abrégée dans cet exemple. Les contrôles portent sur le texte consulté."
+    },
+    {
+      "doi": "10.1371/journal.pone.0279642",
+      "title": "Gestational diabetes in women with obesity; an analysis of clinical history and simple clinical/anthropometric measures",
+      "year": 2022,
+      "journal": "PLOS ONE",
+      "first_author": "Sara L. White",
+      "publisher": "Public Library of Science (PLoS)",
+      "disciplines": [],
+      "resolved_via": "crossref",
+      "data_availability": {
+        "statement_raw": "restrictions imposed by our funders we cannot make the data generally available.",
+        "statement_source": "europepmc_fulltext",
+        "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9803279/fullTextXML",
+        "identifiers": []
+      },
+      "checks": [],
+      "status": "restricted",
+      "notes": "Déclaration abrégée dans cet exemple. Les contrôles portent sur le texte consulté."
+    },
+    {
+      "doi": "10.1371/journal.pone.0279937",
+      "title": "Moderation analysis of exchange rate, tourism and economic growth in Asia",
+      "year": 2022,
+      "journal": "PLOS ONE",
+      "first_author": "Bosede Ngozi Adeleye",
+      "publisher": "Public Library of Science (PLoS)",
+      "disciplines": [],
+      "resolved_via": "crossref",
+      "data_availability": {
+        "statement_raw": null,
+        "statement_source": null,
+        "source_url": null,
+        "identifiers": []
+      },
+      "checks": [],
+      "status": "unresolved",
+      "notes": "Europe PMC — HTTP 500"
+    },
+    {
+      "doi": "10.1371/journal.pone.0279680",
+      "title": "Impact of type of dialyzable beta-blockers on subsequent risk of mortality in patients receiving dialysis: A systematic review and meta-analysis",
+      "year": 2022,
+      "journal": "PLOS ONE",
+      "first_author": "Tzu-Hsuan Yeh",
+      "publisher": "Public Library of Science (PLoS)",
+      "disciplines": [],
+      "resolved_via": "crossref",
+      "data_availability": {
+        "statement_raw": "All relevant data are within the manuscript and its Supporting Information files.",
+        "statement_source": "europepmc_fulltext",
+        "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9803304/fullTextXML",
+        "identifiers": []
+      },
+      "checks": [],
+      "status": "unresolved",
+      "notes": null
+    },
+    {
+      "doi": "10.1038/s41597-021-01096-2",
+      "title": "Author Correction: High content genome-wide siRNA screen to investigate the coordination of cell size and RNA production",
+      "year": 2021,
+      "journal": "Scientific Data",
+      "first_author": "Micha Müller",
+      "publisher": "Springer Science and Business Media LLC",
+      "disciplines": [],
+      "resolved_via": "crossref",
+      "data_availability": {
+        "statement_raw": null,
+        "statement_source": null,
+        "source_url": null,
+        "identifiers": []
+      },
+      "checks": [],
+      "status": "not_stated",
+      "notes": "Aucune déclaration reconnue dans le texte consulté."
+    },
+    {
+      "doi": "10.1371/journal.pone.0295396",
+      "title": "Measuring constitutional preferences: A new method for analyzing public consultation data",
+      "year": 2023,
+      "journal": "PLOS ONE",
+      "first_author": "Andrés Cruz",
+      "publisher": "Public Library of Science (PLoS)",
+      "disciplines": [],
+      "resolved_via": "crossref",
+      "data_availability": {
+        "statement_raw": "All data used in this study are available in a repository on Zenodo (https://doi.org/10.5281/zenodo.10206513).",
+        "statement_source": "europepmc_fulltext",
+        "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10721082/fullTextXML",
+        "identifiers": [
+          {
+            "kind": "doi",
+            "value": "10.5281/zenodo.10206513",
+            "repository": "Zenodo",
+            "accession_type": null
+          }
+        ]
+      },
+      "checks": [
+        {
+          "identifier_value": "10.5281/zenodo.10206513",
+          "method": "api",
+          "http_status": 200,
+          "final_url": "https://zenodo.org/api/records/10206770",
+          "ok": true,
+          "detail": "Zenodo — L’API du dépôt répertorie des fichiers publics.",
+          "signal": "repository"
+        }
+      ],
+      "status": "available",
+      "notes": null
+    },
+    {
+      "doi": "10.1038/s41597-021-01090-8",
+      "title": "Insights into the changes in the proteome of Alzheimer disease elucidated by a meta-analysis",
+      "year": 2021,
+      "journal": "Scientific Data",
+      "first_author": "Hazal Haytural",
+      "publisher": "Springer Science and Business Media LLC",
+      "disciplines": [],
+      "resolved_via": "crossref",
+      "data_availability": {
+        "statement_raw": null,
+        "statement_source": null,
+        "source_url": null,
+        "identifiers": []
+      },
+      "checks": [],
+      "status": "unresolved",
+      "notes": "Europe PMC — HTTP 500"
+    },
+    {
+      "doi": "10.1038/s41597-021-01089-1",
+      "title": "Population-specific brain [18F]-FDG PET templates of Chinese subjects for statistical parametric mapping",
+      "year": 2021,
+      "journal": "Scientific Data",
+      "first_author": "Hongkai Wang",
+      "publisher": "Springer Science and Business Media LLC",
+      "disciplines": [],
+      "resolved_via": "crossref",
+      "data_availability": {
+        "statement_raw": "shared on the NITRC website (10.25790/bml0cm.95).",
+        "statement_source": "europepmc_fulltext",
+        "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8626451/fullTextXML",
+        "identifiers": [
+          {
+            "kind": "doi",
+            "value": "10.25790/bml0cm.95",
+            "repository": null,
+            "accession_type": null
+          }
+        ]
+      },
+      "checks": [
+        {
+          "identifier_value": "10.25790/bml0cm.95",
+          "method": "get",
+          "http_status": 200,
+          "final_url": "https://www.nitrc.org/doi/landing_page.php?table=groups&id=1486&doi=",
+          "ok": false,
+          "detail": "Page accessible, aucun fichier confirmé.",
+          "signal": "landing_page"
+        }
+      ],
+      "status": "unresolved",
+      "notes": "Déclaration abrégée dans cet exemple. Les contrôles portent sur le texte consulté."
+    },
+    {
+      "doi": "10.1038/s41597-021-01075-7",
+      "title": "China material stocks and flows account for 1978–2018",
+      "year": 2021,
+      "journal": "Scientific Data",
+      "first_author": "Lulu Song",
+      "publisher": "Springer Science and Business Media LLC",
+      "disciplines": [],
+      "resolved_via": "crossref",
+      "data_availability": {
+        "statement_raw": "freely available through Figshare",
+        "statement_source": "europepmc_fulltext",
+        "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8617187/fullTextXML",
+        "identifiers": [
+          {
+            "kind": "doi",
+            "value": "10.6084/m9.figshare.c.5708906.v2",
+            "repository": "Figshare",
+            "accession_type": null
+          },
+          {
+            "kind": "url",
+            "value": "https://uree.org/china-material-stocks-and-flows-account/",
+            "repository": null,
+            "accession_type": null
+          }
+        ]
+      },
+      "checks": [
+        {
+          "identifier_value": "10.6084/m9.figshare.c.5708906.v2",
+          "method": "get",
+          "http_status": 403,
+          "final_url": "https://figshare.com/collections/China_material_stocks_and_flows_account_for_1978-2018/5708906/2",
+          "ok": false,
+          "detail": "Vérification non concluante.",
+          "signal": "error"
+        },
+        {
+          "identifier_value": "https://uree.org/china-material-stocks-and-flows-account/",
+          "method": "get",
+          "http_status": 503,
+          "final_url": "https://uree.org/china-material-stocks-and-flows-account/",
+          "ok": false,
+          "detail": "Vérification non concluante.",
+          "signal": "error"
+        }
+      ],
+      "status": "unresolved",
+      "notes": "Déclaration abrégée dans cet exemple. Les contrôles portent sur le texte consulté."
+    }
+  ]
+}

@@ -1,0 +1,179 @@
+[
+  {
+    "name": "no statement",
+    "doi": "10.0000/case01",
+    "statement": null,
+    "expected": "not_stated"
+  },
+  {
+    "name": "working URL",
+    "doi": "10.0000/case02",
+    "statement": "Data are at https://example.org/data",
+    "identifiers": [
+      {
+        "kind": "url",
+        "value": "https://example.org/data"
+      }
+    ],
+    "checks": [
+      {
+        "identifier_value": "https://example.org/data",
+        "method": "get",
+        "http_status": 200,
+        "ok": true
+      }
+    ],
+    "expected": "available"
+  },
+  {
+    "name": "redirected URL",
+    "doi": "10.0000/case03",
+    "statement": "Dataset: https://example.org/archive",
+    "identifiers": [
+      {
+        "kind": "url",
+        "value": "https://example.org/archive"
+      }
+    ],
+    "checks": [
+      {
+        "identifier_value": "https://example.org/archive",
+        "method": "get",
+        "http_status": 200,
+        "ok": true,
+        "final_url": "https://example.org/data.zip"
+      }
+    ],
+    "expected": "available"
+  },
+  {
+    "name": "dead URL",
+    "doi": "10.0000/case04",
+    "statement": "Data: https://example.org/missing",
+    "identifiers": [
+      {
+        "kind": "url",
+        "value": "https://example.org/missing"
+      }
+    ],
+    "checks": [
+      {
+        "identifier_value": "https://example.org/missing",
+        "method": "get",
+        "http_status": 404,
+        "ok": false
+      }
+    ],
+    "expected": "dead_link"
+  },
+  {
+    "name": "two dead URLs",
+    "doi": "10.0000/case05",
+    "statement": "Data: https://example.org/a and https://example.org/b",
+    "identifiers": [
+      {
+        "kind": "url",
+        "value": "https://example.org/a"
+      },
+      {
+        "kind": "url",
+        "value": "https://example.org/b"
+      }
+    ],
+    "checks": [
+      {
+        "identifier_value": "https://example.org/a",
+        "method": "get",
+        "http_status": 404,
+        "ok": false
+      },
+      {
+        "identifier_value": "https://example.org/b",
+        "method": "get",
+        "http_status": 410,
+        "ok": false
+      }
+    ],
+    "expected": "dead_link"
+  },
+  {
+    "name": "on request",
+    "doi": "10.0000/case06",
+    "statement": "Data are available upon reasonable request.",
+    "expected": "on_request"
+  },
+  {
+    "name": "accession not yet checked",
+    "doi": "10.0000/case07",
+    "statement": "RNA-seq data are deposited under GSE12345.",
+    "identifiers": [
+      {
+        "kind": "accession",
+        "value": "GSE12345"
+      }
+    ],
+    "expected": "unresolved"
+  },
+  {
+    "name": "DOI resource responds",
+    "doi": "10.0000/case08",
+    "statement": "Data DOI: 10.1234/dataset",
+    "identifiers": [
+      {
+        "kind": "doi",
+        "value": "10.1234/dataset"
+      }
+    ],
+    "checks": [
+      {
+        "identifier_value": "10.1234/dataset",
+        "method": "get",
+        "http_status": 200,
+        "ok": true
+      }
+    ],
+    "expected": "available"
+  },
+  {
+    "name": "statement but no machine identifier",
+    "doi": "10.0000/case09",
+    "statement": "Data are included in the supplementary materials.",
+    "expected": "unresolved"
+  },
+  {
+    "name": "empty statement",
+    "doi": "10.0000/case10",
+    "statement": "",
+    "expected": "not_stated"
+  },
+  {
+    "name": "URL plus accession reachable URL",
+    "doi": "10.0000/case11",
+    "statement": "Data at https://example.org/data and GSE12345.",
+    "identifiers": [
+      {
+        "kind": "url",
+        "value": "https://example.org/data"
+      },
+      {
+        "kind": "accession",
+        "value": "GSE12345"
+      }
+    ],
+    "checks": [
+      {
+        "identifier_value": "https://example.org/data",
+        "method": "get",
+        "http_status": 200,
+        "ok": true
+      }
+    ],
+    "expected": "available"
+  },
+  {
+    "name": "on request with no tested link",
+    "doi": "10.0000/case12",
+    "statement": "The datasets are provided on request.",
+    "expected": "on_request"
+  }
+]

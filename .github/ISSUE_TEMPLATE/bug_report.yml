@@ -1,0 +1,37 @@
+name: Bug report
+description: Report a reproducible CLI, classification or rendering problem.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue will be public. Use the included example or a public DOI.
+        Remove credentials, private links, email addresses and local paths.
+        For sensitive reports, follow SECURITY.md.
+  - type: input
+    id: versions
+    attributes:
+      label: DataAudit version, Python version and operating system
+      placeholder: "0.1.0, Python 3.12, macOS"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Include the exact command and the smallest public input that reproduces the problem.
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Observed result
+      description: Include status, HTTP code and observation date if relevant.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result and supporting evidence
+    validations:
+      required: true

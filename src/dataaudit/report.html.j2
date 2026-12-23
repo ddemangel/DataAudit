@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Disponibilité des données · dataaudit</title>
+<style>
+:root{color-scheme:light;--text:#142f3c;--sub:#4c6471;--sea:#006e64;--line:#d5e0df;--paper:#f5f7f6}
+*{box-sizing:border-box}
+body{margin:0;color:var(--text);background:var(--paper);font:15px/1.53 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+header{background:#102e3d;color:#fff;border-top:5px solid #6de0bd}
+.wrap{width:min(1120px,92%);margin:auto}
+header .wrap{padding:25px 0 32px}
+.top,.row,.toolbar,.foot{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.brand{font-size:19px;font-weight:700;letter-spacing:-.4px;display:flex;gap:10px;align-items:center}
+.brand svg{color:#7fe3c7}
+time,header p{color:#c7dedf}
+time{font-size:13px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(28px,4vw,46px);line-height:1.07;letter-spacing:-.045em;margin:28px 0 10px}
+h2{font-size:19px;letter-spacing:-.025em}
+header p{font-size:16px}
+.metrics{margin:24px 0;display:grid;grid-template-columns:repeat(4,1fr);background:white;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.metric{padding:20px 24px;border-right:1px solid var(--line)}
+.metric:last-child{border:0}
+.metric:first-child{background:#dff4ee;color:#005d53}
+.metric strong{display:block;font-size:clamp(24px,3vw,34px);line-height:1.3;letter-spacing:-1px}
+.metric span{font-size:14px}
+.charts{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.panel{padding:22px 24px;background:white;border-radius:14px;border:1px solid var(--line)}
+.bars{margin-top:16px;display:grid;gap:12px;max-height:300px;overflow:auto}
+.bar{display:grid;grid-template-columns:178px 1fr 34px;gap:12px;align-items:center;font-size:14px}
+.annual .bar{grid-template-columns:42px 1fr 76px 54px}
+.bar b,.num{text-align:right}
+.track{height:10px;border-radius:5px;overflow:hidden;background:#eaf0ef}
+.track i{display:block;height:100%;background:var(--tint,var(--sea));border-radius:5px}
+small,.small,.muted,.num,.foot{color:var(--sub);font-size:13px}
+.panel .small{margin-top:3px}
+.explain{margin:14px 0 30px}
+.list{padding:0;overflow:hidden}
+.toolbar{padding:20px 24px}
+.toolbar h2 span{color:var(--sub);font-size:15px;font-weight:400;padding-left:8px}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+input,select,button{font:inherit;font-size:14px;border-radius:7px;border:1px solid #bfcecf;background:white;color:var(--text);padding:9px 12px}
+input{width:218px}
+button{color:var(--sea);font-weight:600;cursor:pointer}
+button:hover,summary:hover{background:#edf7f4}
+:focus-visible{outline:3px solid #ce7a14;outline-offset:2px}
+table{width:100%;border-collapse:collapse;table-layout:fixed}
+thead{background:#edf2f2}
+th{font-size:12px;letter-spacing:.03em;text-align:left;color:var(--sub)}
+td,th{padding:13px 15px;border-top:1px solid var(--line);vertical-align:top}
+td:first-child,th:first-child{padding-left:24px}
+td:last-child,th:last-child{padding-right:24px}
+th:nth-child(2){width:85px}
+th:nth-child(3){width:226px}
+th:last-child{width:136px}
+td,summary,li,blockquote{overflow-wrap:anywhere}
+summary{font-weight:600;cursor:pointer}
+summary::marker{color:var(--sea)}
+a{color:var(--sea);text-underline-offset:3px}
+.doi{display:inline-block;font-size:13px;margin-top:3px}
+.info{padding:14px 0 7px;font-size:14px;color:#294855}
+.info p{margin:4px 0}
+blockquote{border-left:3px solid #90cdbf;margin:10px 0;padding:5px 12px;background:#f4f8f7;white-space:pre-line}
+ul{list-style:none;padding:0;margin:0}
+li{border-top:1px solid var(--line);margin-top:10px;padding-top:10px}
+code{font:13px/1.6 ui-monospace,monospace}
+.badge{display:inline-block;font-size:13px;padding:3px 10px;border-radius:6px;color:var(--tone);background:var(--wash);font-weight:600}
+.available{--tint:#078779;--wash:#dcf6ef;--tone:#075747}
+.archived{--tint:#24789b;--wash:#def0fa;--tone:#0b526b}
+.restricted{--tint:#8c68ad;--wash:#f1e7fa;--tone:#663b8e}
+.on_request{--tint:#5779b8;--wash:#e6eeff;--tone:#28538b}
+.unresolved{--tint:#d8973a;--wash:#fff0d4;--tone:#784908}
+.not_stated{--tint:#8696a0;--wash:#eaeff1;--tone:#425963}
+.dead_link{--tint:#c6544f;--wash:#ffe7e5;--tone:#972f2b}
+.foot{padding:26px 2px 38px}
+[hidden]{display:none!important}
+#none{padding:22px;border-top:1px solid var(--line)}
+@media(max-width:850px){
+.charts{grid-template-columns:1fr;gap:14px}.metrics{grid-template-columns:1fr 1fr;margin:16px 0}
+.metric{padding:14px 16px}.metric:nth-child(-n+2){border-bottom:1px solid var(--line)}
+.metric:nth-child(even){border-right:0}
+thead{display:none}table,tbody{display:block}tr{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:6px 12px;border-top:1px solid var(--line);padding:16px}
+td,td:first-child,td:last-child{border:none;padding:0}td:first-child{grid-column:1/-1}td:last-child:before{content:"OK "}.panel{padding:16px}.list{padding:0}.toolbar{padding:16px}
+.filters{width:100%}.filters>*{min-width:0;flex:auto}input{width:100%}.bar{grid-template-columns:minmax(124px,47%) 1fr 26px;gap:7px}.annual .bar{grid-template-columns:38px 1fr 65px 48px}
+}
+@media print{body{background:white;font-size:10pt}header{color:var(--text);background:white}time,header p{color:var(--sub)}.wrap{width:100%}.filters{display:none}.bars{max-height:none;overflow:visible}.charts{grid-template-columns:1fr 1fr}.bar{font-size:11px}tr,.panel:not(.list){break-inside:avoid}*{print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="top">
+    <span class="brand"><svg aria-hidden="true" width="25" height="25" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M4 23V13M11 23V5M18 23v-6M16 8l3 3 6-7"/></svg>dataaudit</span>
+    <time datetime="{{ report.generated_at.isoformat() }}">{{ generated }}</time>
+  </div>
+  <h1>Disponibilité des données</h1>
+  <p>{% if confirmed %}{{ confirmed }} article{{ 's' if confirmed > 1 else '' }} sur {{ summary.total }} avec au moins une ressource confirmée ou archivée.{% else %}Aucune ressource confirmée ou archivée lors de cet audit.{% endif %}</p>
+</div></header>
+<main class="wrap">
+  <div class="metrics">
+   {% for value, label in [(rate,"Disponibilité confirmée"), (summary.total,"Articles audités"),(stated,"Déclarations repérées"),(controls,"Contrôles effectués")] %}
+    <div class="metric"><strong>{{ value }}</strong><span>{{ label }}</span></div>
+   {% endfor %}
+  </div>
+  <div class="charts">
+    <section class="panel"><h2>Répartition des statuts</h2><p class="small">Nombre d’articles par résultat</p>
+      <div class="bars">
+      {% for key, label in labels.items() if summary.by_status.get(key) %}
+        {% set count=summary.by_status[key] %}
+        <div class="bar {{ key }}"><span>{{ label }}</span><div class="track"><i style="width:{{ count * 100 / summary.total }}%"></i></div><b>{{ count }}</b></div>
+      {% else %}<p>Aucun article.</p>{% endfor %}
+      </div>
+    </section>
+    <section class="panel"><h2>Disponibilité par année de publication</h2><p class="small">Part et nombre d’articles confirmés, archives incluses</p>
+      <div class="bars annual">
+      {% for year, ok, total, pct in years %}
+        <div class="bar"><span>{{ year }}</span><div class="track"><i style="width:{{pct}}%"></i></div><b>{{ '%.1f'|format(pct)|replace('.',',') }} %</b><span class="num">{{ ok }}/{{ total }}</span></div>
+      {% else %}<p>Aucune année connue.</p>{% endfor %}
+      </div>
+    </section>
+  </div>
+  <p class="explain small">Une ressource est confirmée si le dépôt signale des fichiers publics ou si le début d’un fichier a été reçu. Un contrôle non concluant ne prouve pas que les données sont absentes. Le taux inclut tous les articles au dénominateur.</p>
+  <section class="panel list">
+    <div class="toolbar">
+      <h2>Articles <span id="count" aria-live="polite">{{ summary.total }} sur {{ summary.total }}</span></h2>
+      <div class="filters" hidden>
+        <input id="query" type="search" placeholder="Titre, DOI, auteur…" aria-label="Rechercher un article">
+        <select id="state" aria-label="Filtrer par statut">
+          <option value="">Tous les statuts</option>
+          {% for key, label in labels.items() if summary.by_status.get(key) %}<option value="{{ key }}">{{ label }}</option>{% endfor %}
+        </select>
+        <button id="expand" type="button">Tout déplier</button>
+      </div>
+    </div>
+    <table>
+      <thead><tr><th>Article et détail du contrôle</th><th>Année</th><th>Statut</th><th>Contrôles OK</th></tr></thead>
+      <tbody>
+      {% for rec in report.records %}
+      {% set data=rec.data_availability %}
+      <tr data-state="{{ rec.status.value }}">
+        <td>
+          <details>
+            <summary>{{ rec.title or rec.doi }}</summary>
+            <div class="info">
+              <p><b>{{ rec.first_author or "Auteur inconnu" }}</b> · {{ rec.journal or "Revue inconnue" }}</p>
+              <p class="muted">{{ rec.status.value }} · {{ data.statement_source or rec.resolved_via or "Source indisponible" }}</p>
+              {% if data.source_url and data.source_url.startswith(("https://www.ebi.ac.uk/europepmc/", "https://api.crossref.org/works/")) %}<a class="doi" href="{{data.source_url}}" target="_blank" rel="noopener noreferrer">Consulter la source</a>{% endif %}
+              {% if data.statement_raw %}<blockquote>{{ data.statement_raw }}</blockquote>{% else %}<p>Déclaration non repérée dans les sources consultées.</p>{% endif %}
+              {% if rec.notes %}<p>{{ rec.notes }}</p>{% endif %}
+              <ul>
+              {% for c in rec.checks %}
+                <li><code>{{ c.identifier_value }}</code>
+                <p>{{ c.method|upper }}{% if c.http_status %} · HTTP {{ c.http_status }}{% endif %} · {{ c.detail or c.signal or "Détail indisponible" }}</p>
+                {% if c.final_url %}<small>{{ c.final_url }}</small>{% endif %}</li>
+              {% endfor %}
+              </ul>
+            </div>
+          </details>
+          <a class="doi" href="{{ rec.doi|doiurl }}" target="_blank" rel="noopener noreferrer">{{ rec.doi }}</a>
+        </td>
+        <td>{{ rec.year or '—' }}</td>
+        <td><span class="badge {{rec.status.value}}">{{ labels[rec.status.value] }}</span></td>
+        <td>{% if rec.checks %}{{ rec.checks|selectattr("ok")|list|length }} / {{ rec.checks|length }}{% else %}—{% endif %}</td>
+      </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    <p id="none" hidden>Aucun article ne correspond à ces filtres.</p>
+  </section>
+  <footer class="foot"><span>Les filtres portent sur la liste. Les statistiques concernent le rapport entier.</span><span>dataaudit {{ report.tool_version }} · Schéma {{report.schema_version}}</span></footer>
+</main>
+<script>
+const byId = id => document.getElementById(id);
+const query = byId('query'), state = byId('state'), expand = byId('expand');
+const rows = Array.from(document.querySelectorAll('tbody tr'));
+const fold = text => Array.from(text.normalize('NFD')).filter(c => c < '\u0300' || c > '\u036f').join('').toLowerCase();
+const terms = rows.map(row => fold(row.textContent));
+function update() {
+  const keyword = fold(query.value.trim());
+  rows.forEach((row,i) => {
+    row.hidden = !(terms[i].includes(keyword) && (!state.value || row.dataset.state === state.value));
+  });
+  const selected = rows.filter(row => !row.hidden);
+  byId('count').textContent = selected.length + ' sur ' + rows.length;
+  byId('none').hidden = selected.length !== 0;
+  expand.disabled = !selected.length;
+  expand.textContent = selected.length && selected.every(row => row.querySelector('details').open) ? 'Tout replier' : 'Tout déplier';
+}
+expand.addEventListener('click', () => {
+  const open = expand.textContent === 'Tout déplier';
+  rows.filter(row => !row.hidden).forEach(row => row.querySelector('details').open = open);
+  update();
+});
+document.querySelector('.filters').hidden = false;
+document.querySelector('tbody').addEventListener('toggle', update, true);
+query.addEventListener('input',update);
+state.addEventListener('change',update);
+update();
+</script>
+</body>
+</html>

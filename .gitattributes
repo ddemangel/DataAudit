@@ -1,2 +1,5 @@
-# Auto detect text files and perform LF normalization
-* text=auto
+* text=auto eol=lf
+uv.lock linguist-generated=true
+docs/schema.json linguist-generated=true
+*.png binary
+*.jpg binary
