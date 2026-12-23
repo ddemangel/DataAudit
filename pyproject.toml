@@ -1,5 +1,5 @@
 [project]
-name = "dataaudit"
+name = "dataaudit-cli"
 version = "0.1.0"
 description = "Check access to research data referenced by article DOIs and BibTeX bibliographies"
 keywords = ["research-data", "data-availability", "bibtex", "doi", "open-science"]
