@@ -3,29 +3,31 @@ name: Publish to PyPI
 on:
   release:
     types: [published]
-  workflow_dispatch:  # permet de lancer manuellement depuis l'onglet Actions
-
-permissions:
-  id-token: write   # obligatoire pour Trusted Publisher (OpenID Connect)
-  contents: read
 
 jobs:
-  publish:
+  pypi-publish:
+    name: upload release to PyPI
     runs-on: ubuntu-latest
-    environment: pypi   # doit correspondre à l'Environment name configuré sur PyPI
-
+    # 1. Déclarez l'environnement 'pypi' (doit correspondre à PyPI)
+    environment:
+      name: pypi
+      url: https://pypi.org/p/dataaudit-cli
+    # 2. Donnez la permission OIDC (indispensable)
+    permissions:
+      id-token: write
     steps:
-      - name: Checkout
+      - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Install uv
-        uses: astral-sh/setup-uv@v5
-
       - name: Set up Python
-        run: uv python install 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
 
       - name: Build package
-        run: uv build
+        run: |
+          python -m pip install --upgrade build
+          python -m build
 
-      - name: Publish to PyPI
+      - name: Publish package distributions to PyPI
         uses: pypa/gh-action-pypi-publish@release/v1
