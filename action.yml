@@ -1,0 +1,60 @@
+name: 'DataAudit'
+description: 'Audit research data availability from DOIs or BibTeX bibliographies'
+author: 'Damien Demangel'
+
+branding:
+  icon: 'database'
+  color: 'blue'
+
+inputs:
+  doi:
+    description: 'One or more DOIs to audit (space-separated)'
+    required: false
+  bib:
+    description: 'Path to a BibTeX file'
+    required: false
+  format:
+    description: 'Output format (terminal, json, html)'
+    required: false
+    default: 'terminal'
+  timeout:
+    description: 'Timeout per request in seconds'
+    required: false
+    default: '15'
+  out:
+    description: 'Output file path (optional)'
+    required: false
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.12'
+
+    - name: Install DataAudit
+      shell: bash
+      run: pip install dataaudit-cli
+
+    - name: Run DataAudit
+      shell: bash
+      run: |
+        ARGS=""
+        if [ -n "${{ inputs.doi }}" ]; then
+          ARGS="$ARGS ${{ inputs.doi }}"
+        fi
+        if [ -n "${{ inputs.bib }}" ]; then
+          ARGS="$ARGS --bib ${{ inputs.bib }}"
+        fi
+        if [ -n "${{ inputs.format }}" ]; then
+          ARGS="$ARGS --format ${{ inputs.format }}"
+        fi
+        if [ -n "${{ inputs.timeout }}" ]; then
+          ARGS="$ARGS --timeout ${{ inputs.timeout }}"
+        fi
+        if [ -n "${{ inputs.out }}" ]; then
+          ARGS="$ARGS --out ${{ inputs.out }}"
+        fi
+
+        dataaudit audit $ARGS
