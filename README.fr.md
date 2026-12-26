@@ -4,6 +4,49 @@
 
 DataAudit lit des DOI d’articles ou une bibliographie BibTeX, recherche les déclarations de disponibilité et vérifie les ressources citées. Le rapport distingue un fichier repéré, une notice de dépôt, un accès contrôlé, une erreur temporaire et un lien mort.
 
+## Action GitHub
+
+Pour contrôler une bibliographie et télécharger un rapport HTML consultable hors ligne, placez votre bibliographie publique `refs.bib` à la racine du dépôt. Enregistrez le fichier suivant dans `.github/workflows/dataaudit.yml`. Lancez-le depuis **Actions → Research data availability → Run workflow**.
+
+```yaml
+name: Research data availability
+on: workflow_dispatch
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ddemangel/DataAudit@v0.1.3
+        with:
+          bib: refs.bib
+          format: html
+          out: report.html
+          timeout: '30'
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: data-availability
+          path: report.html
+          if-no-files-found: error
+          retention-days: 7
+```
+
+Pour un seul article, remplacez `bib: refs.bib` par `doi: '10.1038/s41597-021-00981-0'`. Vous pouvez combiner les deux entrées. Séparez plusieurs DOI par des espaces ou des retours à la ligne. Les doublons sont éliminés.
+
+| Entrée | Rôle | Valeur par défaut |
+| --- | --- | --- |
+| `doi` | DOI d’articles ou liens DOI | Fournir `doi`, `bib` ou les deux |
+| `bib` | Chemin du fichier BibTeX UTF-8 dans le dépôt | Facultatif avec `doi` |
+| `format` | `terminal`, `json` ou `html` | `terminal` |
+| `out` | Destination du rapport | Journal pour le terminal, sinon `report.json` ou `report.html` |
+| `timeout` | Secondes par requête HTTP | `15` |
+
+Une exécution réussie signifie que l’audit a abouti. Téléchargez l’artefact **data-availability** pour voir les résultats, y compris les cas à vérifier. Ce workflow contacte des services externes et conserve le rapport pendant sept jours. Utilisez des entrées publiques et consultez les [précautions de confidentialité](SECURITY.md) avant de le partager.
+
 ## Démarrage
 
 Utiliser Python 3.11 ou plus récent et [uv](https://docs.astral.sh/uv/). Après décompression ou clonage, ouvrir un terminal dans le dossier contenant `pyproject.toml`. Le projet est déjà initialisé. La première installation nécessite un accès aux paquets Python.
@@ -49,7 +92,7 @@ dataaudit version
 dataaudit audit --bib refs.bib -f html -o rapport.html
 ```
 
-Sous Windows PowerShell, activer l’environnement avec `.venv\Scripts\Activate.ps1`. Le paquet installé est aussi exécutable avec `python -m dataaudit`. Si le fichier wheel est disponible, `python -m pip install dataaudit-0.1.0-py3-none-any.whl` installe la même application.
+Sous Windows PowerShell, activer l’environnement avec `.venv\Scripts\Activate.ps1`. Le paquet installé est aussi exécutable avec `python -m dataaudit`. Si le fichier wheel est disponible, `python -m pip install dataaudit_cli-0.1.3-py3-none-any.whl` installe la même application.
 
 ## Commandes
 
@@ -65,7 +108,7 @@ Sous Windows PowerShell, activer l’environnement avec `.venv\Scripts\Activate.
 | `--wayback` | Après un GET 404 ou 410 sur une URL sans paramètres, interroge la Wayback Machine et sonde le fichier archivé. Désactivé par défaut. |
 | `render fichier.json` | Valide le rapport avec Pydantic et recalcule les agrégats à partir des statuts enregistrés, sans requête réseau. Sortie HTML par défaut. |
 | `schema [-o chemin]` | Exporte le JSON Schema issu des modèles Pydantic. Le champ `schema_version` du rapport vaut `"0.1"`. |
-| `version` | Affiche `dataaudit 0.1.0`. |
+| `version` | Affiche `dataaudit 0.1.3`. |
 
 Les entrées BibTeX sans DOI sont signalées puis ignorées. Un DOI fourni mais mal formé provoque une erreur d’entrée. Un DOI bien formé dont la résolution échoue reste présent dans le rapport. Le code de sortie vaut 0 pour un rapport produit, 1 si aucun DOI n’est disponible et 2 pour une erreur d’utilisation. Un rapport peut contenir des cas non résolus avec un code de sortie 0.
 

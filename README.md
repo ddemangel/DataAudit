@@ -6,6 +6,49 @@
 
 A repository listing public files and a working download both count as positive signals. A landing page, a rate limit or a timeout leaves the question open.
 
+## GitHub Action
+
+Check the data behind a reading list and download a searchable HTML report. Save this workflow as `.github/workflows/dataaudit.yml` and add a public BibTeX file named `refs.bib` to your repository. Run it from **Actions → Research data availability → Run workflow**.
+
+```yaml
+name: Research data availability
+on: workflow_dispatch
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ddemangel/DataAudit@v0.1.3
+        with:
+          bib: refs.bib
+          format: html
+          out: report.html
+          timeout: '30'
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: data-availability
+          path: report.html
+          if-no-files-found: error
+          retention-days: 7
+```
+
+For a single article, replace `bib: refs.bib` with `doi: '10.1038/s41597-021-00981-0'`. You can supply both inputs. Separate multiple DOIs with spaces or newlines. The action removes duplicate identifiers.
+
+| Input | Meaning | Default |
+| --- | --- | --- |
+| `doi` | Article DOIs or DOI links | Supply `doi`, `bib` or both |
+| `bib` | Path to a UTF-8 BibTeX file in the checked-out project | Optional with `doi` |
+| `format` | `terminal`, `json` or `html` | `terminal` |
+| `out` | Destination path | Log for terminal output, otherwise `report.json` or `report.html` |
+| `timeout` | Seconds per HTTP request | `15` |
+
+A successful run means the audit completed. Open the **data-availability** artifact to see which datasets have evidence of access and which need review. The workflow contacts external services and stores the report for seven days. Use public inputs and review the [privacy notes](SECURITY.md) before sharing results.
+
 ## Try it locally
 
 Use [uv](https://docs.astral.sh/uv/) and Python 3.11 or later. Run these commands from the project root. The first command installs the project and its dependencies. The second renders the included sample without contacting any data repository.

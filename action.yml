@@ -1,5 +1,5 @@
-name: 'DataAudit'
-description: 'Audit research data availability from DOIs or BibTeX bibliographies'
+name: 'DataAudit - Research Data Availability'
+description: 'Check dataset access from article DOIs or BibTeX files and generate HTML or JSON reports'
 author: 'Damien Demangel'
 
 branding:
@@ -8,7 +8,7 @@ branding:
 
 inputs:
   doi:
-    description: 'One or more DOIs to audit (space-separated)'
+    description: 'Article DOIs separated by spaces or newlines. Supply doi, bib or both.'
     required: false
   bib:
     description: 'Path to a BibTeX file'
@@ -28,33 +28,38 @@ inputs:
 runs:
   using: 'composite'
   steps:
-    - name: Set up Python
-      uses: actions/setup-python@v5
+    - name: Set up uv
+      uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
       with:
-        python-version: '3.12'
-
-    - name: Install DataAudit
-      shell: bash
-      run: pip install dataaudit-cli
+        version: '0.13.9'
+        require-checksums: 'true'
+        enable-cache: 'false'
 
     - name: Run DataAudit
       shell: bash
+      env:
+        AUDIT_DOIS: ${{ inputs.doi }}
+        AUDIT_BIB: ${{ inputs.bib }}
+        AUDIT_FORMAT: ${{ inputs.format }}
+        AUDIT_TIMEOUT: ${{ inputs.timeout }}
+        AUDIT_OUT: ${{ inputs.out }}
       run: |
-        ARGS=""
-        if [ -n "${{ inputs.doi }}" ]; then
-          ARGS="$ARGS ${{ inputs.doi }}"
-        fi
-        if [ -n "${{ inputs.bib }}" ]; then
-          ARGS="$ARGS --bib ${{ inputs.bib }}"
-        fi
-        if [ -n "${{ inputs.format }}" ]; then
-          ARGS="$ARGS --format ${{ inputs.format }}"
-        fi
-        if [ -n "${{ inputs.timeout }}" ]; then
-          ARGS="$ARGS --timeout ${{ inputs.timeout }}"
-        fi
-        if [ -n "${{ inputs.out }}" ]; then
-          ARGS="$ARGS --out ${{ inputs.out }}"
+        set -euo pipefail
+        raw=${AUDIT_DOIS//$'\r'/ }
+        read -r -a dois <<< "${raw//$'\n'/ }"
+        if [[ ${#dois[@]} -eq 0 && -z "$AUDIT_BIB" ]]; then
+          echo "::error::Provide at least one article DOI or a BibTeX file."
+          exit 1
         fi
 
-        dataaudit audit $ARGS
+        args=("--format=${AUDIT_FORMAT:-terminal}" "--timeout=${AUDIT_TIMEOUT:-15}")
+        if [[ -n "$AUDIT_BIB" ]]; then
+          args+=("--bib=$AUDIT_BIB")
+        fi
+        if [[ -n "$AUDIT_OUT" ]]; then
+          args+=("--out=$AUDIT_OUT")
+        fi
+
+        uv run --project "$GITHUB_ACTION_PATH" --python 3.12 --locked --isolated \
+          --no-dev --no-editable --no-env-file -- \
+          python -I -m dataaudit audit "${args[@]}" -- "${dois[@]}"

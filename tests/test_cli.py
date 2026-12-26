@@ -1,4 +1,5 @@
 import json
+from importlib.metadata import version
 from pathlib import Path
 
 import httpx
@@ -8,6 +9,7 @@ from typer.testing import CliRunner
 
 from dataaudit import cli
 from dataaudit.cli import app
+from dataaudit.models import Record
 
 runner = CliRunner()
 DOI = "10.1038/s41597-021-00981-0"
@@ -15,7 +17,8 @@ DOI = "10.1038/s41597-021-00981-0"
 
 def test_version_and_schema(tmp_path):
     result = runner.invoke(app, ["version"])
-    assert result.exit_code == 0 and result.stdout.strip() == "dataaudit 0.1.0"
+    assert result.exit_code == 0
+    assert result.stdout.strip() == f"dataaudit {version('dataaudit-cli')}"
     path = tmp_path / "sub" / "schema.json"
     assert runner.invoke(app, ["schema", "-o", str(path)]).exit_code == 0
     schema = json.loads(path.read_bytes())
@@ -45,6 +48,26 @@ def test_bibtex_case_and_order(tmp_path):
         "10.1234/one",
         "10.1111/b",
     ]
+
+
+def test_action_arguments(tmp_path, monkeypatch):
+    bib = tmp_path / "Research papers.bib"
+    bib.write_text("@article{a, doi={10.1234/test}}", encoding="utf-8")
+    report = tmp_path / "Report with spaces.json"
+
+    async def audit(targets, concurrency, timeout, **kwargs):
+        assert targets == [DOI, "10.1234/test"]
+        assert timeout == 15
+        return [Record(doi=doi) for doi in targets]
+
+    monkeypatch.setattr(cli, "run_audit", audit)
+    args = ["audit", "--format=json", "--timeout=15", f"--bib={bib}", f"--out={report}"]
+    result = runner.invoke(app, [*args, "--", DOI])
+    assert result.exit_code == 0, result.exception
+    result_data = json.loads(report.read_bytes())
+    assert result_data["inputs"]["dois"] == [DOI, "10.1234/test"]
+    assert result_data["summary"]["total"] == 2
+    assert runner.invoke(app, [*args, "--", "--wayback"]).exit_code == 2
 
 
 def test_full_cli_and_offline_render(tmp_path, monkeypatch):
